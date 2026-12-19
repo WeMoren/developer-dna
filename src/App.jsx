@@ -346,7 +346,7 @@ setCompareTotalStars(totalStars);
         <section className="profile-card">
 
           <div className="profile-header">
-            <img src={profile.avatar_url} alt={profile.login} />
+            <img className='avatar' src={profile.avatar_url} alt={profile.login} />
 
             <div>
               <h2>{profile.name || profile.login}</h2>

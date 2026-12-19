@@ -193,13 +193,18 @@ footer {
   padding: 28px;
 }
 
-.profile-header img {
+ .profile-header .avatar {
   width: 90px;
   height: 90px;
   border-radius: 50%;
   object-fit: cover;
   flex-shrink: 0;
+  border: 3px solid #8963B0;
+  padding: 3px;
+  box-sizing: border-box;
+  box-shadow: 0 0 12px rgba(137, 99, 176, 0.35);
 }
+
 
 .profile-header h2 {
   margin-bottom: 6px;
@@ -339,14 +344,16 @@ footer {
     gap: 14px;
   }
 
-  .profile-header img {
+  .profile-header .avatar {
   width: 90px;
   height: 90px;
   border-radius: 50%;
   object-fit: cover;
   flex-shrink: 0;
-  border: 3px solid #35105C;
+  border: 3px solid #8963B0;
   padding: 3px;
+  box-sizing: border-box;
+  box-shadow: 0 0 12px rgba(137, 99, 176, 0.35);
 }
 
   .profile-header h2 {
