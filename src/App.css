@@ -8,6 +8,7 @@
 
 .header {
   margin-bottom: 70px;
+  text-align: center;
 }
 
 .header h1 {
@@ -68,21 +69,21 @@
 }
 
 .search-box input:focus {
-  border-color: #2563eb;
+  border-color: #35105C;
 }
 
 .search-box button {
   padding: 15px 22px;
   border: none;
   border-radius: 8px;
-  background: #2563eb;
+  background: #35105C;
   color: white;
   font-weight: 600;
   cursor: pointer;
 }
 
 .search-box button:hover {
-  background: #1d4ed8;
+  background: #24083F;
 }
 
 footer {
@@ -277,7 +278,7 @@ footer {
 }
 
 .language-item strong {
-  color: #60a5fa;
+  color: #8963B0;
   font-size: 0.9rem;
   text-align: right;
 }
@@ -292,7 +293,7 @@ footer {
 
 .language-bar-fill {
   height: 100%;
-  background: #2563eb;
+  background: #35105C;
   border-radius: 20px;
   transition: width 0.5s ease;
 }
@@ -318,7 +319,7 @@ footer {
 }
 
 .profile-footer a {
-  color: #60a5fa;
+  color: #8963B0;
   text-decoration: none;
   font-weight: 600;
 }
@@ -339,9 +340,14 @@ footer {
   }
 
   .profile-header img {
-    width: 70px;
-    height: 70px;
-  }
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 3px solid #35105C;
+  padding: 3px;
+}
 
   .profile-header h2 {
     font-size: 1.2rem;
@@ -530,7 +536,7 @@ footer {
 
 .experience-card h4 {
   font-size: 2rem;
-  color: #60a5fa;
+  color: #8963B0;
   margin-bottom: 8px;
 }
 
@@ -576,7 +582,7 @@ footer {
 }
 
 .top-repository-card h4 {
-  color: #60a5fa;
+  color: #8963B0;
   font-size: 1rem;
   margin-bottom: 10px;
   overflow-wrap: anywhere;
@@ -599,7 +605,7 @@ footer {
 }
 
 .top-repository-card a {
-  color: #60a5fa;
+  color: #8963B0;
   text-decoration: none;
   font-size: 0.9rem;
   font-weight: 600;
@@ -644,7 +650,7 @@ footer {
 }
 
 .insight-card h4 {
-  color: #60a5fa;
+  color: #8963B0;
   font-size: 0.9rem;
   margin-bottom: 8px;
 }
@@ -693,7 +699,7 @@ footer {
 
 .repository-explorer input:focus,
 .repository-explorer select:focus {
-  border-color: #2563eb;
+  border-color: #35105C;
 }
 
 .repository-explorer select {
@@ -713,7 +719,7 @@ footer {
 }
 
 .explorer-card h4 {
-  color: #60a5fa;
+  color: #8963B0;
   margin-bottom: 10px;
   overflow-wrap: anywhere;
 }
@@ -726,7 +732,7 @@ footer {
 }
 
 .explorer-card a {
-  color: #60a5fa;
+  color: #8963B0;
   text-decoration: none;
   font-size: 0.9rem;
   font-weight: 600;
@@ -817,7 +823,7 @@ footer {
 }
 
 .comparison-card h4 {
-  color: #60a5fa;
+  color: #8963B0;
   font-size: 1.4rem;
   margin-top: 20px;
 }
@@ -885,7 +891,7 @@ footer {
 }
 
 .topic-item strong {
-  color: #60a5fa;
+  color: #8963B0;
 }
 
 /* Project Types */
@@ -918,7 +924,7 @@ footer {
 }
 
 .project-type-item strong {
-  color: #60a5fa;
+  color: #8963B0;
 }
 
 /* Visual Developer DNA */
@@ -962,7 +968,7 @@ footer {
 
 .dna-card h3 {
   margin-top: 10px;
-  color: #60a5fa;
+  color: #8963B0;
   overflow-wrap: anywhere;
 }
 
