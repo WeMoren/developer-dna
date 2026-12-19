@@ -22,6 +22,22 @@
   line-height: 1.6;
 }
 
+.searching {
+  color: #94a3b8;
+  font-size: 0.9rem;
+  margin-top: 10px;
+}
+
+.error-message {
+  color: #f87171;
+  background: #2a1720;
+  border: 1px solid #7f1d1d;
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-top: 16px;
+  font-size: 0.9rem;
+}
+
 .search-section {
   width: 100%;
   max-width: 650px;
@@ -744,6 +760,7 @@ footer {
 .compare-section h2,
 .comparison-results h2 {
   margin-bottom: 12px;
+  margin-top: 10px;
   padding:10px;
 }
 
@@ -836,5 +853,126 @@ footer {
 
   .comparison-card h3 {
     font-size: 0.9rem;
+  }
+}
+
+/* Repository Topics */
+.topics-section {
+  margin-top: 35px;
+}
+
+.topics-section h2 {
+  margin-bottom: 20px;
+  margin-left: 30px;
+}
+
+.topics-list {
+  display: flex;
+  flex-wrap: wrap;
+  margin-left: 30px;
+}
+
+.topic-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: #111b35;
+  border: 1px solid #263653;
+  border-radius: 8px;
+  color: #94a3b8;
+  margin: 10px;
+}
+
+.topic-item strong {
+  color: #60a5fa;
+}
+
+/* Project Types */
+.project-types-section {
+  margin-top: 35px;
+}
+
+.project-types-section h2 {
+  margin-bottom: 20px;
+  margin-left: 30px;
+}
+
+.project-types-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-left: 10px;
+  margin: 30px;
+}
+
+.project-type-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  background: #111b35;
+  border: 1px solid #263653;
+  border-radius: 8px;
+  color: #94a3b8;
+}
+
+.project-type-item strong {
+  color: #60a5fa;
+}
+
+/* Visual Developer DNA */
+.dna-section {
+  margin: 30px;
+}
+
+.dna-section h2 {
+  margin-bottom: 10px;
+}
+
+.dna-description,
+.dna-note {
+  color: #94a3b8;
+  line-height: 1.6;
+  margin-left: 30px;
+}
+
+.dna-description {
+  margin-bottom: 22px;
+}
+
+.dna-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.dna-card {
+  min-width: 0;
+  padding: 20px;
+  background: #111b35;
+  border: 1px solid #263653;
+  border-radius: 12px;
+}
+
+.dna-card span {
+  color: #94a3b8;
+  font-size: 0.9rem;
+}
+
+.dna-card h3 {
+  margin-top: 10px;
+  color: #60a5fa;
+  overflow-wrap: anywhere;
+}
+
+.dna-note {
+  margin-top: 18px;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 600px) {
+  .dna-grid {
+    grid-template-columns: 1fr;
   }
 }

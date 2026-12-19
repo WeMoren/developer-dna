@@ -7,6 +7,8 @@ function App() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [repositories, setRepositories] = useState([]);
+  const [topics, setTopics] = useState({});
+  const [projectTypes, setProjectTypes] = useState({});
   const [topRepositories, setTopRepositories] = useState([]);
   const [repoSearch, setRepoSearch] = useState('');
   const [repoSort, setRepoSort] = useState('stars');
@@ -89,6 +91,46 @@ const [visibility, setVisibility] = useState({
       const repoData = await repoResponse.json();
       setRepositories(repoData);
 
+      const topicCounts = repoData.reduce((acc, repo) => {
+  if (repo.topics) {
+    repo.topics.forEach((topic) => {
+      acc[topic] = (acc[topic] || 0) + 1;
+    });
+  }
+
+  return acc;
+}, {});
+
+setTopics(topicCounts);
+
+const typeCounts = repoData.reduce((acc, repo) => {
+  const details = [
+    repo.name,
+    repo.description,
+    ...(repo.topics || [])
+  ].join(' ').toLowerCase();
+
+  let type = 'Other Projects';
+
+  if (/api|backend|server|express|database/.test(details)) {
+    type = 'APIs & Backend';
+  } else if (/android|ios|mobile|flutter|react-native/.test(details)) {
+    type = 'Mobile Applications';
+  } else if (/library|package|sdk|framework/.test(details)) {
+    type = 'Libraries & Packages';
+  } else if (/cli|tool|automation|developer-tool/.test(details)) {
+    type = 'Developer Tools';
+  } else if (/web|website|frontend|react|nextjs|astro/.test(details)) {
+    type = 'Web Applications';
+  }
+
+  acc[type] = (acc[type] || 0) + 1;
+
+  return acc;
+}, {});
+
+setProjectTypes(typeCounts);
+
       const topRepos = [...repoData]
       .sort((a, b) => b.stargazers_count - a.stargazers_count)
       .slice(0, 3);
@@ -102,7 +144,7 @@ const [visibility, setVisibility] = useState({
   return acc;
 }, {});
 
-console.log(languageCounts);
+
 setLanguages(languageCounts);
 
 const strongestLanguage = Object.entries(languageCounts)
@@ -151,20 +193,19 @@ const totalActivityRepos =
 
 const activityLevel =
   totalActivityRepos === 0
-    ? 'No activity data'
+    ? 'No repository update data available.'
     : activityCounts.recentlyActive / totalActivityRepos >= 0.5
-      ? 'Highly active'
+      ? 'Frequent recent repository updates.'
       : activityCounts.recentlyActive / totalActivityRepos >= 0.2
-        ? 'Moderately active'
-        : 'Low recent activity';
-
+        ? 'Some recent repository updates.'
+        : 'Fewer recent repository updates.';
 
   setInsights({
   strongestLanguage,
   activityLevel,
   githubJourney
 });
-console.log(activityCounts);
+
 
 const visibilityCounts = repoData.reduce((acc, repo) => {
   if (repo.private) {
@@ -180,9 +221,6 @@ const visibilityCounts = repoData.reduce((acc, repo) => {
 });
 
 setVisibility(visibilityCounts);
-console.log(visibilityCounts);
-
-      console.log(repoData);
 
     } catch (err) {
       setError(err.message);
@@ -297,12 +335,12 @@ setCompareTotalStars(totalStars);
     </button>
   </div>
 
-  {compareError && <p>{compareError}</p>}
+  {compareError && <p className='error-message'>{compareError}</p>}
 </section>
 
-      {loading && <p>Searching GitHub...</p>}
+      {loading && <p className='searching'>Searching GitHub...</p>}
 
-      {error && <p>{error}</p>}
+      {error && <p className='error-message'>{error}</p>}
 
       {profile && (
         <section className="profile-card">
@@ -362,14 +400,12 @@ setCompareTotalStars(totalStars);
           <div className="languages-section">
             <h3>Programming Languages</h3>
 
-            
-            
-          {Object.keys(languages).length > 0 ? (
-             Object.entries(languages)
-            .sort((a, b) => b[1] - a[1])
-            .map(([language, count]) => {
+            {Object.keys(languages).length > 0 ? (
+              Object.entries(languages)
+              .sort((a, b) => b[1] - a[1])
+              .map(([language, count]) => {
 
-              const percentage = (count / totalLanguages) * 100;
+                const percentage = (count / totalLanguages) * 100;
 
             
 
@@ -391,6 +427,95 @@ setCompareTotalStars(totalStars);
           <p>No programming language data available.</p>
         )}
       </div>
+
+    <section className="topics-section">
+          <h2>Repository Topics</h2>
+
+          <div className="topics-list">
+            {Object.entries(topics)
+              .sort((a, b) => b[1] - a[1])
+              .map(([topic, count]) => (
+                <div className="topic-item" key={topic}>
+                  <span>{topic}</span>
+                  <strong>{count}</strong>
+                </div>
+              ))}
+          </div>
+
+          {Object.keys(topics).length === 0 && (
+            <p>No repository topics available.</p>
+          )}
+    </section>
+
+    <section className="project-types-section">
+      <h2>Project Types</h2>
+
+      <div className="project-types-list">
+        {Object.entries(projectTypes)
+          .sort((a, b) => b[1] - a[1])
+          .map(([type, count]) => (
+            <div className="project-type-item" key={type}>
+              <span>{type}</span>
+              <strong>{count}</strong>
+            </div>
+          ))}
+      </div>
+
+      {Object.keys(projectTypes).length === 0 && (
+        <p>No project types available.</p>
+      )}
+</section>
+
+<p className="dna-note">
+  Project types are estimated from repository names, descriptions,
+  and topics. Categories may not always reflect the full purpose
+  of a project.
+</p>
+
+<section className="dna-section">
+  <h2>Your Developer DNA</h2>
+  <p className="dna-description">
+    A snapshot of your public GitHub projects, technologies, and activity patterns.
+  </p>
+
+  <div className="dna-grid">
+    <div className="dna-card">
+      <span>Most Common Language</span>
+      <h3>
+        {Object.entries(languages)
+          .sort((a, b) => b[1] - a[1])[0]?.[0] || 'Not available'}
+      </h3>
+    </div>
+
+    <div className="dna-card">
+      <span>Top Repository Topic</span>
+      <h3>
+        {Object.entries(topics)
+          .sort((a, b) => b[1] - a[1])[0]?.[0] || 'Not available'}
+      </h3>
+    </div>
+
+    <div className="dna-card">
+      <span>Primary Project Type</span>
+      <h3>
+        {Object.entries(projectTypes)
+          .sort((a, b) => b[1] - a[1])[0]?.[0] || 'Not available'}
+      </h3>
+    </div>
+
+    <div className="dna-card">
+      <span>Recently Updated Repositories</span>
+      <h3>{activity.recentlyActive}</h3>
+    </div>
+  </div>
+
+  <p className="dna-note">
+  This profile summarizes public GitHub data from up to 100
+  recently updated repositories. It describes your public
+  development footprint, not your professional ability or
+  overall developer skill.
+</p>
+</section>
 
       {profile && compareProfile && (
   <section className="comparison-results">
@@ -500,7 +625,7 @@ setCompareTotalStars(totalStars);
         <h3>Developer Profile Insights</h3>
 
         <div className="insight-card">
-          <h4>Strongest Language</h4>
+          <h4>Most Common Language</h4>
           <p>{insights.strongestLanguage}</p>
         </div>
 
